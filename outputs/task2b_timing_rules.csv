@@ -1,0 +1,4 @@
+antecedent,consequent,support,confidence,lift,interpretation
+"aisle=yogurt, hour=morning",aisle=milk,0.0279,0.3921,1.5271,"Morning baskets with yogurt are much more likely than average to include milk, which fits breakfast-driven shopping."
+"aisle=packaged vegetables fruits, dow=0",aisle=fresh vegetables,0.055,0.7058,1.5189,"On day 0, shoppers buying packaged produce also tend to add fresh vegetables, indicating a strong produce mission on that day."
+"aisle=packaged vegetables fruits, dow=6",aisle=fresh vegetables,0.0358,0.6804,1.4642,"A similar effect appears on day 6, suggesting another high-intent produce shopping window late in the weekly cycle."

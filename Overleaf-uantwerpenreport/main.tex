@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\captionsetup{font=small}
+\renewcommand{\arraystretch}{1.12}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Data Mining Assignment 1: Frequent Pattern Mining}}
+\author{Your Name \\ University of Antwerp}
+\date{March 6, 2026}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Repository:} \url{<ADD-YOUR-GIT-REPOSITORY-LINK-HERE>}
+
+This report studies the Instacart-style grocery dataset with frequent pattern mining. The workflow follows the assignment structure: first reduce the raw data to a tractable transactional sample, then compare Apriori settings, and finally translate the strongest rules into practical retail actions.
+
+\section*{1. Data Inspection and Preparation}
+
+The dataset contains \textbf{3,421,083 orders}, \textbf{206,209 users}, \textbf{49,688 products}, and \textbf{33,819,106 order lines}. Basket size is moderate but not small: the average basket contains \textbf{10.11} items and the median basket contains \textbf{8} items. The data is therefore rich enough for association mining, but the full dataset is too large for a direct Apriori run on a normal laptop.
+
+I used \textbf{user sampling} as the main pruning strategy. I randomly selected \textbf{15\% of users} and kept \emph{all} of their orders. This produced a reduced dataset with \textbf{30,931 users}, \textbf{518,008 orders}, and \textbf{5,126,061 order lines}. The reduced sample still retained \textbf{44,609 products}, \textbf{all 134 aisles}, and \textbf{all 21 departments}. Its average basket size stayed at \textbf{10.12}, which is almost identical to the full dataset. This makes the sample large enough to recover meaningful patterns while remaining feasible to process.
+
+The main alternative I considered was \textbf{sampling orders directly}. That option is simpler, but it breaks user-level consistency because only part of a shopper's order history is kept. User sampling is preferable because repeated purchasing behavior is preserved more faithfully. Its main limitation is that the sampled users may still overrepresent specific shopping styles, so the reduced dataset can inherit behavioral bias even when the sampling is random.
+
+Transactions were defined at the \texttt{order\_id} level. For product-level mining, the items are \texttt{product\_id} values. For category and timing analysis, I converted attributes into item-like tokens:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.1em,topsep=0.2em]
+    \item aisle tokens such as \texttt{aisle=fresh vegetables},
+    \item day-of-week tokens such as \texttt{dow=0}, where 0 means Sunday,
+    \item hour buckets: \texttt{overnight}, \texttt{morning}, \texttt{midday}, \texttt{afternoon}, and \texttt{evening}.
+\end{itemize}
+Within each transaction, duplicate items were removed so that Apriori works with set membership rather than quantity. This is appropriate for association rules, since the goal is to measure co-occurrence, not volume. The trade-off is that repeated purchases of the same item inside one order are ignored, so quantity-driven behavior is not captured.
+
+\begin{table}[h]
+\centering
+\caption{Effect of the pruning step}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Full data & Reduced data & Retained \\
+\midrule
+Orders & 3,421,083 & 518,008 & 15.1\% \\
+Users & 206,209 & 30,931 & 15.0\% \\
+Order lines & 33,819,106 & 5,126,061 & 15.2\% \\
+Products & 49,688 & 44,609 & 89.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{Images/task1_basket_size_distribution.png}
+\caption{The reduced sample preserves the basket-size shape of the full dataset up to the 99th percentile.}
+\end{figure}
+
+\section*{2. Mining Association Rules}
+
+For Task 2a, I ran Apriori on a product-level mining subset built from \textbf{15\% of users}. This keeps the mining stage aligned with the main pruning choice from Task 1 while still remaining computationally feasible because I restrict the feature space to the \textbf{60 most frequent products}. The resulting basket matrix contains \textbf{338,526 orders} and \textbf{60 product features}, which is large enough to estimate stable supports and confidences while still allowing a full threshold sweep. I then tested three support thresholds (\(0.01\), \(0.015\), \(0.02\)) and four confidence thresholds (\(0.2\), \(0.3\), \(0.4\), \(0.5\)).
+
+The effect of the thresholds is clear. Increasing \textbf{minimum support} reduces the number of frequent itemsets because less common combinations disappear. Increasing \textbf{minimum confidence} reduces the number of rules even faster because only stronger directional relations survive. In this dataset, confidence is again the harsher filter: at support \(0.01\), the number of rules drops from \textbf{23} at confidence \(0.2\) to only \textbf{3} at confidence \(0.3\), and to \textbf{0} at confidence \(0.4\). This happens because many top products are popular produce staples with high marginal frequency. They co-occur often enough to pass support, but not often enough in a directional way to survive stricter confidence thresholds.
+
+\begin{table}[h]
+\centering
+\caption{Task 2a: frequent itemsets and rule counts}
+\begin{tabular}{cccc}
+\toprule
+Min support & Min confidence & Frequent itemsets & Rules \\
+\midrule
+0.010 & 0.2 & 98 & 23 \\
+0.010 & 0.3 & 98 & 3 \\
+0.010 & 0.4 & 98 & 0 \\
+0.010 & 0.5 & 98 & 0 \\
+0.015 & 0.2 & 74 & 11 \\
+0.015 & 0.3 & 74 & 1 \\
+0.015 & 0.4 & 74 & 0 \\
+0.015 & 0.5 & 74 & 0 \\
+0.020 & 0.2 & 66 & 6 \\
+0.020 & 0.3 & 66 & 0 \\
+0.020 & 0.4 & 66 & 0 \\
+0.020 & 0.5 & 66 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.64\linewidth]{Images/task2a_rule_counts.png}
+\caption{Higher support and confidence thresholds sharply reduce the number of generated rules.}
+\end{figure}
+
+The lower-threshold rules are still interpretable. For example, \emph{Organic Lemon \(\rightarrow\) Organic Hass Avocado} has support \(0.0101\), confidence \(0.2484\), and lift \(2.47\), which suggests a meaningful produce-basket association rather than a trivial co-occurrence. Similarly, \emph{Organic Raspberries \(\rightarrow\) Organic Strawberries} has support \(0.0163\), confidence \(0.2477\), and lift \(1.99\), again reflecting consistent co-purchasing inside produce. Their lift values remain clearly above \(1\), so the co-occurrence is stronger than baseline popularity alone. These rules disappear at stricter thresholds because they are informative but not common enough, or not directional enough, to survive stronger filtering.
+
+\section*{3. Market Insights}
+
+For Task 2b, I used aisle-level tokens combined with timing features. This choice reduces sparsity while preserving interpretable shopping patterns. Table~\ref{tab:productrules} shows three product or category rules, and Table~\ref{tab:timingrules} shows three timing-related rules.
+
+\begin{table}[h]
+\centering
+\caption{Selected product/category rules}
+\label{tab:productrules}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{7.2cm}ccc}
+\toprule
+Rule & Support & Confidence & Lift \\
+\midrule
+fresh dips tapenades \(\rightarrow\) chips pretzels & 0.0371 & 0.3650 & 2.12 \\
+bread + fresh vegetables \(\rightarrow\) lunch meat & 0.0217 & 0.2277 & 2.09 \\
+fresh vegetables + packaged vegetables fruits \(\rightarrow\) fresh herbs & 0.0505 & 0.2053 & 2.06 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Selected timing-related rules}
+\label{tab:timingrules}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{7.2cm}ccc}
+\toprule
+Rule & Support & Confidence & Lift \\
+\midrule
+yogurt + morning \(\rightarrow\) milk & 0.0279 & 0.3921 & 1.53 \\
+packaged vegetables fruits + Sunday \(\rightarrow\) fresh vegetables & 0.0550 & 0.7058 & 1.52 \\
+packaged vegetables fruits + Saturday \(\rightarrow\) fresh vegetables & 0.0358 & 0.6804 & 1.46 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These rules are informative and mostly align with intuition. Dips and chips form a clear snack bundle, so the rule is useful for shelf placement and recommendation widgets. Bread, vegetables, and lunch meat point to sandwich-oriented baskets, which could support bundle promotions. The vegetables-to-herbs rule suggests meal-preparation behavior rather than isolated purchases.
+
+The timing rules are also plausible. Morning yogurt baskets often include milk, which fits breakfast shopping. The produce rules on Sunday and Saturday suggest stronger fresh-food shopping missions at the edges of the week. However, these timing rules can still be partially confounded by the fact that fresh vegetables are popular in general, especially in weekend baskets. The lift values above \(1\) show that the rules are stronger than baseline popularity, but they do not eliminate every alternative explanation. There is also some rule redundancy in the output: the Sunday and Saturday produce rules tell nearly the same operational story, so in practice I would keep one representative weekend rule instead of surfacing both to a manager. A store manager could use these rules for:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.1em,topsep=0.2em]
+    \item cross-selling in the online basket,
+    \item adjacency decisions in store layout,
+    \item timed promotions for produce-heavy shopping windows,
+    \item simple recommendation logic based on order hour and day.
+\end{itemize}
+
+Support and confidence are useful, but they are not sufficient on their own. Support shows whether a rule is common enough to matter operationally. Confidence shows how often the consequent follows the antecedent. However, confidence can still be inflated when the consequent is already popular. Lift is therefore necessary to judge whether a rule is genuinely stronger than the baseline frequency of the consequent. In practice, I would prioritize rules with a combination of reasonable support, clearly positive lift, and a simple business action, while also removing near-duplicate rules that tell essentially the same story. None of these metrics implies causality, profitability, or promotion effects.
+
+\section*{4. Conclusion}
+
+The dataset can be mined effectively after a motivated pruning step. User sampling preserved the basket-size structure well, although it still carries some risk of behavioral sampling bias. Once the feature space was controlled, Apriori produced clear and interpretable rules. The threshold experiment showed that support removes rare combinations, while confidence removes many produce-heavy rules that are frequent but not strongly directional. The final product/category and timing rules are actionable and can support cross-selling, store layout, and time-specific promotions. A natural next step would be to reduce rule redundancy with closed or maximal itemsets, or to rank rules jointly by lift, support, and business value. Even without those extensions, the current analysis already delivers compact and credible insights from a very large retail transaction dataset.
+
+\end{document}

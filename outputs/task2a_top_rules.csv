@@ -1,0 +1,14 @@
+antecedent,consequent,support,confidence,lift,min_support,min_confidence
+Organic Lemon,Organic Hass Avocado,0.0101,0.2484,2.4703,0.01,0.2
+Organic Raspberries,Organic Strawberries,0.0163,0.2477,1.9949,0.01,0.2
+Organic Blueberries,Organic Strawberries,0.0108,0.2276,1.8328,0.01,0.2
+Organic Fuji Apple,Banana,0.0151,0.3724,1.7123,0.01,0.3
+Honeycrisp Apple,Banana,0.0127,0.3439,1.5812,0.01,0.3
+Cucumber Kirby,Banana,0.0144,0.3209,1.4756,0.01,0.3
+Organic Raspberries,Organic Strawberries,0.0163,0.2477,1.9949,0.015,0.2
+Organic Fuji Apple,Banana,0.0151,0.3724,1.7123,0.015,0.2
+Organic Raspberries,Bag of Organic Bananas,0.0194,0.2963,1.6738,0.015,0.2
+Organic Fuji Apple,Banana,0.0151,0.3724,1.7123,0.015,0.3
+Organic Hass Avocado,Bag of Organic Bananas,0.0295,0.2929,1.6545,0.02,0.2
+Organic Avocado,Banana,0.0245,0.2959,1.3605,0.02,0.2
+Organic Strawberries,Bag of Organic Bananas,0.0291,0.2343,1.3237,0.02,0.2

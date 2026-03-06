@@ -1,0 +1,314 @@
+{
+  "task1": {
+    "full_orders": 3421083,
+    "full_users": 206209,
+    "full_products": 49688,
+    "full_order_lines": 33819106,
+    "full_avg_basket_size": 10.11,
+    "full_median_basket_size": 8.0,
+    "full_reordered_rate": 0.5901,
+    "inspection_sample_fraction": 0.15,
+    "reduced_orders": 518008,
+    "reduced_users": 30931,
+    "reduced_order_lines": 5126061,
+    "reduced_products": 44609,
+    "reduced_aisles": 134,
+    "reduced_departments": 21,
+    "reduced_avg_basket_size": 10.12,
+    "reduced_median_basket_size": 8.0,
+    "alternative_considered": "A direct order sample was considered because it is simpler to implement, but user sampling preserves repeat-purchase structure.",
+    "top_products": [
+      {
+        "product_name": "Banana",
+        "order_lines": 73618
+      },
+      {
+        "product_name": "Bag of Organic Bananas",
+        "order_lines": 59931
+      },
+      {
+        "product_name": "Organic Strawberries",
+        "order_lines": 42040
+      },
+      {
+        "product_name": "Organic Baby Spinach",
+        "order_lines": 37502
+      },
+      {
+        "product_name": "Organic Hass Avocado",
+        "order_lines": 34045
+      },
+      {
+        "product_name": "Organic Avocado",
+        "order_lines": 28024
+      },
+      {
+        "product_name": "Large Lemon",
+        "order_lines": 24048
+      },
+      {
+        "product_name": "Limes",
+        "order_lines": 22520
+      },
+      {
+        "product_name": "Organic Raspberries",
+        "order_lines": 22213
+      },
+      {
+        "product_name": "Organic Whole Milk",
+        "order_lines": 22149
+      }
+    ],
+    "top_aisles": [
+      {
+        "aisle": "fresh fruits",
+        "order_lines": 190540
+      },
+      {
+        "aisle": "fresh vegetables",
+        "order_lines": 181398
+      },
+      {
+        "aisle": "packaged vegetables fruits",
+        "order_lines": 92885
+      },
+      {
+        "aisle": "yogurt",
+        "order_lines": 73803
+      },
+      {
+        "aisle": "packaged cheese",
+        "order_lines": 50390
+      },
+      {
+        "aisle": "milk",
+        "order_lines": 46462
+      },
+      {
+        "aisle": "water seltzer sparkling water",
+        "order_lines": 45249
+      },
+      {
+        "aisle": "chips pretzels",
+        "order_lines": 37351
+      },
+      {
+        "aisle": "soy lactosefree",
+        "order_lines": 33362
+      },
+      {
+        "aisle": "bread",
+        "order_lines": 30992
+      }
+    ],
+    "top_departments": [
+      {
+        "department": "produce",
+        "order_lines": 1496012
+      },
+      {
+        "department": "dairy eggs",
+        "order_lines": 855396
+      },
+      {
+        "department": "snacks",
+        "order_lines": 453163
+      },
+      {
+        "department": "beverages",
+        "order_lines": 426053
+      },
+      {
+        "department": "frozen",
+        "order_lines": 352520
+      },
+      {
+        "department": "pantry",
+        "order_lines": 299326
+      },
+      {
+        "department": "bakery",
+        "order_lines": 184891
+      },
+      {
+        "department": "canned goods",
+        "order_lines": 168618
+      },
+      {
+        "department": "deli",
+        "order_lines": 165826
+      },
+      {
+        "department": "dry goods pasta",
+        "order_lines": 137175
+      }
+    ]
+  },
+  "task2a": {
+    "sample_fraction": 0.15,
+    "top_products_kept": 60,
+    "num_orders": 338526,
+    "num_products": 60,
+    "threshold_results": [
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.2,
+        "num_frequent_itemsets": 98,
+        "num_rules": 23
+      },
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.3,
+        "num_frequent_itemsets": 98,
+        "num_rules": 3
+      },
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.4,
+        "num_frequent_itemsets": 98,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.5,
+        "num_frequent_itemsets": 98,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.015,
+        "min_confidence": 0.2,
+        "num_frequent_itemsets": 74,
+        "num_rules": 11
+      },
+      {
+        "min_support": 0.015,
+        "min_confidence": 0.3,
+        "num_frequent_itemsets": 74,
+        "num_rules": 1
+      },
+      {
+        "min_support": 0.015,
+        "min_confidence": 0.4,
+        "num_frequent_itemsets": 74,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.015,
+        "min_confidence": 0.5,
+        "num_frequent_itemsets": 74,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.2,
+        "num_frequent_itemsets": 66,
+        "num_rules": 6
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.3,
+        "num_frequent_itemsets": 66,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.4,
+        "num_frequent_itemsets": 66,
+        "num_rules": 0
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.5,
+        "num_frequent_itemsets": 66,
+        "num_rules": 0
+      }
+    ],
+    "best_low_threshold_rules": [
+      {
+        "antecedent": "Organic Lemon",
+        "consequent": "Organic Hass Avocado",
+        "support": 0.0101,
+        "confidence": 0.2484,
+        "lift": 2.4703,
+        "min_support": 0.01,
+        "min_confidence": 0.2
+      },
+      {
+        "antecedent": "Organic Raspberries",
+        "consequent": "Organic Strawberries",
+        "support": 0.0163,
+        "confidence": 0.2477,
+        "lift": 1.9949,
+        "min_support": 0.01,
+        "min_confidence": 0.2
+      },
+      {
+        "antecedent": "Organic Blueberries",
+        "consequent": "Organic Strawberries",
+        "support": 0.0108,
+        "confidence": 0.2276,
+        "lift": 1.8328,
+        "min_support": 0.01,
+        "min_confidence": 0.2
+      }
+    ]
+  },
+  "task2b": {
+    "sample_fraction": 0.05,
+    "top_aisles_kept": 30,
+    "num_orders": 161810,
+    "num_features": 42,
+    "product_category_rules": [
+      {
+        "antecedent": "aisle=fresh dips tapenades",
+        "consequent": "aisle=chips pretzels",
+        "support": 0.0371,
+        "confidence": 0.365,
+        "lift": 2.1194,
+        "interpretation": "Dip purchases are strongly associated with snack purchases, suggesting a clear cross-sell bundle."
+      },
+      {
+        "antecedent": "aisle=bread, aisle=fresh vegetables",
+        "consequent": "aisle=lunch meat",
+        "support": 0.0217,
+        "confidence": 0.2277,
+        "lift": 2.0859,
+        "interpretation": "Orders that already contain bread and fresh vegetables frequently expand into sandwich ingredients."
+      },
+      {
+        "antecedent": "aisle=fresh vegetables, aisle=packaged vegetables fruits",
+        "consequent": "aisle=fresh herbs",
+        "support": 0.0505,
+        "confidence": 0.2053,
+        "lift": 2.0597,
+        "interpretation": "Produce-heavy baskets often include herbs, consistent with meal-preparation behavior rather than isolated impulse buys."
+      }
+    ],
+    "timing_rules": [
+      {
+        "antecedent": "aisle=yogurt, hour=morning",
+        "consequent": "aisle=milk",
+        "support": 0.0279,
+        "confidence": 0.3921,
+        "lift": 1.5271,
+        "interpretation": "Morning baskets with yogurt are much more likely than average to include milk, which fits breakfast-driven shopping."
+      },
+      {
+        "antecedent": "aisle=packaged vegetables fruits, dow=0",
+        "consequent": "aisle=fresh vegetables",
+        "support": 0.055,
+        "confidence": 0.7058,
+        "lift": 1.5189,
+        "interpretation": "On day 0, shoppers buying packaged produce also tend to add fresh vegetables, indicating a strong produce mission on that day."
+      },
+      {
+        "antecedent": "aisle=packaged vegetables fruits, dow=6",
+        "consequent": "aisle=fresh vegetables",
+        "support": 0.0358,
+        "confidence": 0.6804,
+        "lift": 1.4642,
+        "interpretation": "A similar effect appears on day 6, suggesting another high-intent produce shopping window late in the weekly cycle."
+      }
+    ]
+  }
+}

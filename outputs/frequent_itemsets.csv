@@ -1,0 +1,99 @@
+support,itemsets,itemset_label
+0.21746630982553777,frozenset({24852}),Banana
+0.17703514648800978,frozenset({13176}),Bag of Organic Bananas
+0.12418543922771072,frozenset({21137}),Organic Strawberries
+0.11078026503134175,frozenset({21903}),Organic Baby Spinach
+0.10056834630131807,frozenset({47209}),Organic Hass Avocado
+0.08278241553086026,frozenset({47766}),Organic Avocado
+0.07103737969904822,frozenset({47626}),Large Lemon
+0.06652369389648062,frozenset({26209}),Limes
+0.06561682115996999,frozenset({27966}),Organic Raspberries
+0.06542776625724464,frozenset({27845}),Organic Whole Milk
+0.06471585638916952,frozenset({16797}),Strawberries
+0.05159426454688857,frozenset({24964}),Organic Garlic
+0.05154995480406232,frozenset({22935}),Organic Yellow Onion
+0.049706669502490204,frozenset({45007}),Organic Zucchini
+0.0473966549098149,frozenset({39275}),Organic Blueberries
+0.04480305796305158,frozenset({49683}),Cucumber Kirby
+0.04061726425739825,frozenset({5876}),Organic Lemon
+0.040528644771745746,frozenset({28204}),Organic Fuji Apple
+0.040118041154889136,frozenset({8277}),Apple Honeycrisp Organic
+0.0390132515670879,frozenset({40706}),Organic Grape Tomatoes
+0.03859969396737621,frozenset({4920}),Seedless Red Grapes
+0.03803548324205526,frozenset({44632}),Sparkling Water Grapefruit
+0.037512628276705484,frozenset({30391}),Organic Cucumber
+0.0370252211056167,frozenset({45066}),Honeycrisp Apple
+0.03573728458080029,frozenset({42265}),Organic Baby Carrots
+0.03528532520397252,frozenset({19057}),Organic Large Extra Fancy Fuji Apple
+0.03454978347305672,frozenset({49235}),Organic Half & Half
+0.03399443469630102,frozenset({37646}),Organic Gala Apples
+0.03376402403360451,frozenset({21616}),Organic Baby Arugula
+0.03368722047937234,frozenset({4605}),Yellow Onions
+0.03330911067392165,frozenset({30489}),Original Hummus
+0.03311119382263105,frozenset({27104}),Fresh Cauliflower
+0.03261787868583211,frozenset({17794}),Carrots
+0.03249085742306352,frozenset({27086}),Half & Half
+0.03238746802313559,frozenset({31717}),Organic Cilantro
+0.03187052102349598,frozenset({28985}),Michigan Organic Kale
+0.031852797126365476,frozenset({8518}),Organic Red Onion
+0.030934108458434507,frozenset({46979}),Asparagus
+0.03088684473275317,frozenset({41950}),Organic Tomato Cluster
+0.030588492464389737,frozenset({44359}),Organic Small Bunch Celery
+0.029554598465110507,frozenset({34126}),Organic Italian Parsley Bunch
+0.02945711703089275,"frozenset({13176, 47209})",Bag of Organic Bananas | Organic Hass Avocado
+0.02910263908828273,"frozenset({13176, 21137})",Bag of Organic Bananas | Organic Strawberries
+0.02886632045987605,frozenset({26604}),Organic Blackberries
+0.02839368320306269,frozenset({5077}),100% Whole Wheat Bread
+0.027912183997684078,frozenset({39877}),Organic Granny Smith Apple
+0.0277290370606689,frozenset({22035}),Organic Whole String Cheese
+0.027093930746825947,frozenset({43352}),Raspberries
+0.026949185586926855,frozenset({35951}),Organic Unsweetened Almond Milk
+0.026878289998404848,frozenset({10749}),Organic Red Bell Pepper
+0.026414514690156737,frozenset({24184}),Red Peppers
+0.026411560707301655,frozenset({21938}),Green Bell Pepper
+0.0263495270673449,frozenset({43961}),Organic Peeled Whole Baby Carrots
+0.025327448999486007,frozenset({24838}),Unsweetened Almondmilk
+0.02526836934238434,"frozenset({21137, 24852})",Banana | Organic Strawberries
+0.025191565788152164,frozenset({9076}),Blueberries
+0.02500251088542682,frozenset({48679}),Organic Garnet Sweet Potato (Yam)
+0.02472483649704897,frozenset({46667}),Organic Ginger Root
+0.024627355062831216,frozenset({34969}),Red Vine Tomato
+0.024523965662903293,frozenset({19660}),Spring Water
+0.024491471851497373,"frozenset({24852, 47766})",Banana | Organic Avocado
+0.023779561983422248,frozenset({31506}),Extra Virgin Olive Oil
+0.023702758429190077,frozenset({22825}),Organic D'Anjou Pears
+0.023673218600639243,frozenset({25890}),Boneless Skinless Chicken Breasts
+0.023026296355375953,"frozenset({24852, 21903})",Banana | Organic Baby Spinach
+0.022473901561475336,"frozenset({13176, 21903})",Bag of Organic Bananas | Organic Baby Spinach
+0.019443115152159657,"frozenset({13176, 27966})",Bag of Organic Bananas | Organic Raspberries
+0.01931313990653598,"frozenset({21137, 47209})",Organic Hass Avocado | Organic Strawberries
+0.018320601667227925,"frozenset({47626, 24852})",Banana | Large Lemon
+0.018187672438749164,"frozenset({24852, 16797})",Banana | Strawberries
+0.017528934262065542,"frozenset({21137, 21903})",Organic Baby Spinach | Organic Strawberries
+0.01625576765152455,"frozenset({21137, 27966})",Organic Raspberries | Organic Strawberries
+0.015729958703319686,"frozenset({47209, 21903})",Organic Baby Spinach | Organic Hass Avocado
+0.015091898406621647,"frozenset({24852, 28204})",Banana | Organic Fuji Apple
+0.014607445218387952,"frozenset({26209, 24852})",Banana | Limes
+0.01437703455569144,"frozenset({49683, 24852})",Banana | Cucumber Kirby
+0.014347494727140604,"frozenset({47209, 24852})",Banana | Organic Hass Avocado
+0.014187979652966094,"frozenset({47766, 21903})",Organic Avocado | Organic Baby Spinach
+0.014131853978719508,"frozenset({24852, 27845})",Banana | Organic Whole Milk
+0.01317476353367245,"frozenset({26209, 47626})",Large Lemon | Limes
+0.012976846682381856,"frozenset({13176, 27845})",Bag of Organic Bananas | Organic Whole Milk
+0.012731666105409925,"frozenset({45066, 24852})",Banana | Honeycrisp Apple
+0.012179271311509308,"frozenset({47209, 27966})",Organic Hass Avocado | Organic Raspberries
+0.01160915262047819,"frozenset({47626, 47766})",Large Lemon | Organic Avocado
+0.01149099330627485,"frozenset({13176, 8277})",Apple Honeycrisp Organic | Bag of Organic Bananas
+0.011485085340564683,"frozenset({4920, 24852})",Banana | Seedless Red Grapes
+0.01141418975204268,"frozenset({13176, 22935})",Bag of Organic Bananas | Organic Yellow Onion
+0.01091792063238865,"frozenset({13176, 45007})",Bag of Organic Bananas | Organic Zucchini
+0.010852933009576812,"frozenset({24852, 27966})",Banana | Organic Raspberries
+0.010787945386764974,"frozenset({21137, 39275})",Organic Blueberries | Organic Strawberries
+0.010776129455344641,"frozenset({13176, 47766})",Bag of Organic Bananas | Organic Avocado
+0.01068160200398197,"frozenset({21137, 47766})",Organic Avocado | Organic Strawberries
+0.010678648021126886,"frozenset({21137, 27845})",Organic Strawberries | Organic Whole Milk
+0.010285768301400778,"frozenset({13176, 39275})",Bag of Organic Bananas | Organic Blueberries
+0.010223734661444024,"frozenset({26209, 47766})",Limes | Organic Avocado
+0.010164655004342354,"frozenset({13176, 5876})",Bag of Organic Bananas | Organic Lemon
+0.010123299244371185,"frozenset({47626, 21903})",Large Lemon | Organic Baby Spinach
+0.010090805432965267,"frozenset({47209, 5876})",Organic Hass Avocado | Organic Lemon

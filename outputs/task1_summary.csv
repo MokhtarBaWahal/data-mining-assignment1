@@ -1,0 +1,7 @@
+metric,full_data,reduced_data,retained_ratio
+orders,3421083,518008,0.1514
+users,206209,30931,0.15
+order_lines,33819106,5126061,0.1516
+unique_products,49685,44609,0.8978
+aisles_covered,134,134,1.0
+departments_covered,21,21,1.0

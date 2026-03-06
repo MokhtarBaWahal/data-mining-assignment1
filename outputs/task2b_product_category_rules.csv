@@ -1,0 +1,4 @@
+antecedent,consequent,support,confidence,lift,interpretation
+aisle=fresh dips tapenades,aisle=chips pretzels,0.0371,0.365,2.1194,"Dip purchases are strongly associated with snack purchases, suggesting a clear cross-sell bundle."
+"aisle=bread, aisle=fresh vegetables",aisle=lunch meat,0.0217,0.2277,2.0859,Orders that already contain bread and fresh vegetables frequently expand into sandwich ingredients.
+"aisle=fresh vegetables, aisle=packaged vegetables fruits",aisle=fresh herbs,0.0505,0.2053,2.0597,"Produce-heavy baskets often include herbs, consistent with meal-preparation behavior rather than isolated impulse buys."

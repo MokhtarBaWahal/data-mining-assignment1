@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+outputs/reduced/
+Data Mining Assignment - Association Rules.pdf
+report/
